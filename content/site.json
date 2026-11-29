@@ -179,7 +179,7 @@
       "trade": true,
       "brand": "Factor",
       "origPrice": "12000",
-      "price": "9500",
+      "price": "9000",
       "model": "Ostro Vam V2.0",
       "frame": "Carbon",
       "status": "Available",
@@ -198,7 +198,7 @@
       "trade": true,
       "brand": "Factor",
       "origPrice": "10000",
-      "price": "8400",
+      "price": "8300",
       "model": "Ostro VAM",
       "frame": "Carbon",
       "status": "Available",
@@ -248,21 +248,21 @@
     {
       "size": "54",
       "photos": [
-        "images/optimized/look_gemi.webp"
+        "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261129010110-3e1ku.webp"
       ],
       "notes": "Approx. 2000km\nDT Swiss Carbon Wheelset upgrade\nLook Aero Carbon Handlebars\n34T Ultegra Cassette",
       "groupset": "Shimano Ultegra Di2 R8170 12sp",
       "trade": true,
       "brand": "Look",
       "origPrice": "8800",
-      "price": "6800",
+      "price": "5900",
       "model": "795 Blade RS",
       "frame": "Carbon",
       "status": "Available",
       "wheels": "DT Swiss ERC Carbon",
       "type": "Road",
       "condition": "Like New",
-      "year": "2022"
+      "year": "2023"
     },
     {
       "size": "54",
