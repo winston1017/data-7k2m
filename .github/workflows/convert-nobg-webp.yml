@@ -1,9 +1,10 @@
-name: Convert transparent listing thumbnails to WebP
+name: Generate standardized white listing thumbnails
 
 on:
   push:
     paths:
-      - "images/thumbnails-nobg/**"
+      - "content/site.json"
+      - "images/uploads/**"
       - ".github/workflows/convert-nobg-webp.yml"
   workflow_dispatch:
 
@@ -11,41 +12,69 @@ permissions:
   contents: write
 
 jobs:
-  convert:
+  thumbnails:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Convert PNGs to transparent WebP
+      - name: Generate standardized white 4:3 thumbnails
         run: |
           python -m pip install --upgrade Pillow
           python - <<'PY'
+          import json
           from pathlib import Path
-          from PIL import Image
+          from urllib.parse import unquote, urlparse
+          from PIL import Image, ImageChops
 
-          source = Path("images/thumbnails-nobg")
-          output = Path("images/thumbnails-nobg-webp")
-          converted = 0
+          root = Path(".")
+          data = json.loads((root / "content/site.json").read_text())
+          output = root / "images/thumbnails-nobg-webp"
+          output.mkdir(parents=True, exist_ok=True)
+          canvas_w, canvas_h = 800, 600
+          max_w, max_h = int(canvas_w * 0.85), int(canvas_h * 0.85)
+          generated = 0
 
-          for path in source.rglob("*.png"):
-              relative = path.relative_to(source).with_suffix(".webp")
-              target = output / relative
-              target.parent.mkdir(parents=True, exist_ok=True)
-              with Image.open(path) as image:
-                  image.convert("RGBA").save(target, "WEBP", quality=84, method=6)
-              converted += 1
-              print(f"{path} -> {target}")
+          for bike in data.get("bikes", []):
+              url = bike.get("transparentPhoto")
+              if not url:
+                  continue
+              filename = Path(unquote(urlparse(url).path)).name
+              source = root / "images/uploads" / filename
+              if not source.exists():
+                  print(f"SKIP missing source: {source}")
+                  continue
 
-          print(f"Converted {converted} transparent PNGs.")
+              with Image.open(source) as opened:
+                  image = opened.convert("RGBA")
+                  alpha = image.getchannel("A")
+                  bbox = alpha.point(lambda p: 255 if p > 8 else 0).getbbox()
+                  if not bbox:
+                      print(f"SKIP no visible pixels: {source}")
+                      continue
+                  bike_image = image.crop(bbox)
+                  scale = min(max_w / bike_image.width, max_h / bike_image.height)
+                  size = (max(1, round(bike_image.width * scale)), max(1, round(bike_image.height * scale)))
+                  bike_image = bike_image.resize(size, Image.Resampling.LANCZOS)
+
+                  canvas = Image.new("RGBA", (canvas_w, canvas_h), (255, 255, 255, 255))
+                  x = (canvas_w - size[0]) // 2
+                  y = (canvas_h - size[1]) // 2
+                  canvas.alpha_composite(bike_image, (x, y))
+                  target = output / (Path(filename).stem + ".webp")
+                  canvas.convert("RGB").save(target, "WEBP", quality=86, method=6)
+                  generated += 1
+                  print(f"{source} -> {target} | crop={bbox} | bike={size}")
+
+          print(f"Generated {generated} standardized white thumbnails.")
           PY
-      - name: Commit WebP thumbnails
+      - name: Commit generated thumbnails
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add images/thumbnails-nobg-webp
           if ! git diff --cached --quiet; then
-            git commit -m "Generate transparent WebP listing thumbnails"
+            git commit -m "Generate standardized white bike listing thumbnails"
             git push
           fi
