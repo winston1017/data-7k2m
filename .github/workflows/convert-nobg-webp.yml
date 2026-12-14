@@ -1,0 +1,51 @@
+name: Convert transparent listing thumbnails to WebP
+
+on:
+  push:
+    paths:
+      - "images/thumbnails-nobg/**"
+      - ".github/workflows/convert-nobg-webp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Convert PNGs to transparent WebP
+        run: |
+          python -m pip install --upgrade Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          source = Path("images/thumbnails-nobg")
+          output = Path("images/thumbnails-nobg-webp")
+          converted = 0
+
+          for path in source.rglob("*.png"):
+              relative = path.relative_to(source).with_suffix(".webp")
+              target = output / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              with Image.open(path) as image:
+                  image.convert("RGBA").save(target, "WEBP", quality=84, method=6)
+              converted += 1
+              print(f"{path} -> {target}")
+
+          print(f"Converted {converted} transparent PNGs.")
+          PY
+      - name: Commit WebP thumbnails
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/thumbnails-nobg-webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate transparent WebP listing thumbnails"
+            git push
+          fi
