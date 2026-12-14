@@ -50,6 +50,7 @@
   },
   "bikes": [
     {
+      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/l0ome2nvjcf81.jpg",
       "size": "M/L (56cm)",
       "photos": [
         "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261117072054-t86sq.webp"
@@ -59,7 +60,7 @@
       "trade": true,
       "brand": "Giant",
       "origPrice": "3300",
-      "price": "2600",
+      "price": "2300",
       "model": "Defy Advanced 2",
       "frame": "Carbon",
       "status": "Sold",
@@ -67,8 +68,7 @@
       "weight": "",
       "type": "Road",
       "condition": "Fair",
-      "year": "2021",
-      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/l0ome2nvjcf81.jpg"
+      "year": "2021"
     },
     {
       "size": "56",
@@ -91,6 +91,7 @@
       "year": "2023"
     },
     {
+      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/giant_defy_advanced_2_9_crop-scaled.webp",
       "size": "M (54cm)",
       "photos": [
         "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261117072122-g6zun.webp"
@@ -100,7 +101,7 @@
       "trade": true,
       "brand": "Giant",
       "origPrice": "3800",
-      "price": "2700",
+      "price": "2400",
       "model": "Defy Advanced 2",
       "frame": "Carbon",
       "status": "Available",
@@ -108,8 +109,7 @@
       "weight": "",
       "type": "Road",
       "condition": "Good",
-      "year": "2022",
-      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/giant_defy_advanced_2_9_crop-scaled.webp"
+      "year": "2022"
     },
     {
       "size": "52",
@@ -140,7 +140,7 @@
       "groupset": "SRAM Force 12",
       "trade": true,
       "brand": "Specialized S-Works",
-      "origPrice": "10000",
+      "origPrice": "11000",
       "price": "9000",
       "model": "Tarmac SL7 Pro",
       "frame": "Carbon",
@@ -172,6 +172,28 @@
       "year": "2023"
     },
     {
+      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/2023-ostro-vam-w-2024-sram-red-v0-8mb90abjybgd1.webp",
+      "size": "52",
+      "photos": [
+        "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261117072159-zgazl.webp"
+      ],
+      "notes": "",
+      "groupset": "SRAM RED AXS eTAP 12",
+      "trade": true,
+      "brand": "Factor",
+      "origPrice": "10000",
+      "price": "8500",
+      "model": "Ostro VAM V1",
+      "frame": "Carbon",
+      "status": "Available",
+      "wheels": "",
+      "weight": "",
+      "type": "Road",
+      "condition": "Like New",
+      "year": "2023"
+    },
+    {
+      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/483067791_1163691968874973_7190287470423764815_n.jpg",
       "size": "54",
       "photos": [
         "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261117072219-67y93.webp"
@@ -188,29 +210,24 @@
       "wheels": "Black Inc",
       "type": "Road",
       "condition": "Like New",
-      "year": "2025",
-      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/483067791_1163691968874973_7190287470423764815_n.jpg"
+      "year": "2025"
     },
     {
-      "size": "52",
+      "size": "54",
       "photos": [
-        "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261117072159-zgazl.webp"
+        "images/optimized/bikevault-20261117051102-1qlro.webp"
       ],
-      "notes": "",
-      "groupset": "SRAM RED AXS eTAP 12",
+      "groupset": "Ultegra Di2 11sp w/ Si Cranks",
       "trade": true,
-      "brand": "Factor",
-      "origPrice": "10000",
-      "price": "8500",
-      "model": "Ostro VAM",
+      "brand": "Cannondale",
+      "origPrice": "9800",
+      "price": "8200",
+      "model": "Systemsix Rapha",
       "frame": "Carbon",
       "status": "Available",
-      "wheels": "",
-      "weight": "",
       "type": "Road",
       "condition": "Like New",
-      "year": "2023",
-      "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/2023-ostro-vam-w-2024-sram-red-v0-8mb90abjybgd1.webp"
+      "year": "2022"
     },
     {
       "size": "54",
@@ -267,23 +284,6 @@
       "type": "Road",
       "condition": "Like New",
       "year": "2023"
-    },
-    {
-      "size": "54",
-      "photos": [
-        "images/optimized/bikevault-20261117051102-1qlro.webp"
-      ],
-      "groupset": "Ultegra Di2 11sp w/ Si Cranks",
-      "trade": true,
-      "brand": "Cannondale",
-      "origPrice": "9800",
-      "price": "8200",
-      "model": "Systemsix Rapha",
-      "frame": "Carbon",
-      "status": "Available",
-      "type": "Road",
-      "condition": "Like New",
-      "year": "2022"
     }
   ],
   "reviews": [
