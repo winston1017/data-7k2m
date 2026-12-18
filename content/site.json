@@ -284,6 +284,24 @@
       "type": "Road",
       "condition": "Like New",
       "year": "2023"
+    },
+    {
+      "size": "54",
+      "photos": [
+        "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261218010719-qpxdm.webp"
+      ],
+      "groupset": "Shimano Ultegra Di2",
+      "trade": true,
+      "brand": "Wilier Triestina",
+      "origPrice": "4800",
+      "price": "3500",
+      "model": "Cento10 Air Pro",
+      "frame": "Carbon",
+      "status": "Available",
+      "wheels": "DT Swiss",
+      "type": "Road",
+      "condition": "Like New",
+      "year": "2022"
     }
   ],
   "reviews": [
