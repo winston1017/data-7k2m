@@ -91,6 +91,25 @@
       "year": "2023"
     },
     {
+      "size": "54",
+      "photos": [
+        "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261129010110-3e1ku.webp"
+      ],
+      "notes": "DT Swiss Carbon Wheelset upgrade\nLook Aero Carbon Handlebars\nNew 34T Ultegra Cassette and Chain",
+      "groupset": "Shimano Ultegra Di2 R8170 12sp",
+      "trade": true,
+      "brand": "Look",
+      "origPrice": "9000",
+      "price": "6200",
+      "model": "795 Blade RS",
+      "frame": "Carbon",
+      "status": "Inactive",
+      "wheels": "DT Swiss ERC Carbon",
+      "type": "Road",
+      "condition": "Like New",
+      "year": "2023"
+    },
+    {
       "transparentPhoto": "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/giant_defy_advanced_2_9_crop-scaled.webp",
       "size": "M (54cm)",
       "photos": [
@@ -265,25 +284,6 @@
       "type": "Road",
       "condition": "Like New",
       "year": "2024"
-    },
-    {
-      "size": "54",
-      "photos": [
-        "https://raw.githubusercontent.com/winston1017/data-7k2m/main/images/uploads/bikevault-20261129010110-3e1ku.webp"
-      ],
-      "notes": "DT Swiss Carbon Wheelset upgrade\nLook Aero Carbon Handlebars\nNew 34T Ultegra Cassette and Chain",
-      "groupset": "Shimano Ultegra Di2 R8170 12sp",
-      "trade": true,
-      "brand": "Look",
-      "origPrice": "9000",
-      "price": "6200",
-      "model": "795 Blade RS",
-      "frame": "Carbon",
-      "status": "Available",
-      "wheels": "DT Swiss ERC Carbon",
-      "type": "Road",
-      "condition": "Like New",
-      "year": "2023"
     },
     {
       "size": "54",
